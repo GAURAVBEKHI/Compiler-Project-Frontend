@@ -1,0 +1,214 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ══════════════════════════════════════════════
+   INTERACTIVE COMPILER VISUALIZER — THEME
+   ══════════════════════════════════════════════ */
+
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121a;
+  --bg-tertiary: #1a1a28;
+  --bg-card: #16161f;
+  --border-subtle: #2a2a3d;
+  --text-primary: #e8e8f0;
+  --text-secondary: #9898b0;
+  --text-muted: #5a5a75;
+  --accent-green: #00d68f;
+  --accent-blue: #3b82f6;
+  --accent-yellow: #f5a623;
+  --accent-red: #ef4444;
+  --accent-purple: #8b5cf6;
+  --accent-cyan: #06b6d4;
+  --glass-bg: rgba(22, 22, 31, 0.7);
+  --glass-border: rgba(42, 42, 61, 0.5);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ═══ Scrollbars ═══ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ═══ Glassmorphism ═══ */
+@layer components {
+  .glass-panel {
+    @apply rounded-xl border;
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .glass-panel-solid {
+    @apply rounded-xl border;
+    background: var(--bg-card);
+    border-color: var(--border-subtle);
+  }
+
+  /* Phase indicator dots */
+  .phase-dot {
+    @apply w-3 h-3 rounded-full transition-all duration-300;
+  }
+  .phase-dot.active {
+    @apply scale-125;
+    box-shadow: 0 0 8px currentColor;
+  }
+
+  /* Token badge */
+  .token-badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-medium;
+  }
+
+  /* Code line */
+  .code-line {
+    @apply font-mono text-sm leading-6;
+  }
+
+  /* Tab button */
+  .tab-btn {
+    @apply relative px-4 py-2.5 text-sm font-medium transition-all duration-200 rounded-lg;
+  }
+  .tab-btn.active {
+    @apply text-white;
+  }
+  .tab-btn:not(.active) {
+    @apply text-text-secondary hover:text-text-primary;
+  }
+
+  /* Glow border on hover */
+  .hover-glow {
+    @apply transition-all duration-300;
+  }
+  .hover-glow:hover {
+    box-shadow: 0 0 20px rgba(0, 214, 143, 0.15);
+    border-color: rgba(0, 214, 143, 0.3);
+  }
+
+  /* Toolbar button */
+  .toolbar-btn {
+    @apply flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium
+    transition-all duration-200 border border-transparent;
+  }
+  .toolbar-btn:hover {
+    @apply border-border-subtle;
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .toolbar-btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply toolbar-btn text-white;
+    background: linear-gradient(135deg, var(--accent-green), #00b377);
+    border-color: var(--accent-green);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 20px rgba(0, 214, 143, 0.3);
+    background: linear-gradient(135deg, #00e09a, var(--accent-green));
+  }
+}
+
+/* ═══ Monaco Editor Overrides ═══ */
+.monaco-editor,
+.monaco-editor .margin,
+.monaco-editor-background {
+  background-color: var(--bg-secondary) !important;
+}
+
+/* ═══ Phase Colors ═══ */
+.phase-lexer { color: var(--accent-green); }
+.phase-parser { color: var(--accent-blue); }
+.phase-semantic { color: var(--accent-yellow); }
+.phase-icg { color: var(--accent-red); }
+
+.phase-lexer-bg { background-color: var(--accent-green); }
+.phase-parser-bg { background-color: var(--accent-blue); }
+.phase-semantic-bg { background-color: var(--accent-yellow); }
+.phase-icg-bg { background-color: var(--accent-red); }
+
+/* ═══ Token Type Colors ═══ */
+.token-KEYWORD { @apply bg-purple-500/20 text-purple-400; }
+.token-IDENTIFIER { @apply bg-blue-500/20 text-blue-400; }
+.token-NUMBER_LIT { @apply bg-amber-500/20 text-amber-400; }
+.token-FLOAT_LIT { @apply bg-amber-500/20 text-amber-300; }
+.token-STRING_LIT { @apply bg-green-500/20 text-green-400; }
+.token-BOOL_LIT { @apply bg-red-500/20 text-red-400; }
+.token-ASSIGN { @apply bg-cyan-500/20 text-cyan-400; }
+.token-PLUS, .token-MINUS, .token-MULTIPLY, .token-DIVIDE { @apply bg-orange-500/20 text-orange-400; }
+.token-EQ, .token-NEQ, .token-LT, .token-GT, .token-LE, .token-GE { @apply bg-pink-500/20 text-pink-400; }
+.token-LPAREN, .token-RPAREN, .token-LBRACE, .token-RBRACE { @apply bg-gray-500/20 text-gray-400; }
+.token-SEMICOLON, .token-COMMA { @apply bg-gray-500/20 text-gray-500; }
+.token-EOF { @apply bg-gray-700/20 text-gray-600; }
+
+/* ═══ AST Node Colors ═══ */
+.ast-Program { fill: var(--accent-purple); }
+.ast-VarDecl { fill: var(--accent-green); }
+.ast-Assignment { fill: var(--accent-cyan); }
+.ast-BinaryOp { fill: var(--accent-yellow); }
+.ast-UnaryOp { fill: var(--accent-yellow); }
+.ast-Identifier { fill: var(--accent-blue); }
+.ast-NumberLiteral { fill: #f59e0b; }
+.ast-FloatLiteral { fill: #f59e0b; }
+.ast-StringLiteral { fill: var(--accent-green); }
+.ast-BoolLiteral { fill: var(--accent-red); }
+.ast-IfStmt { fill: #ec4899; }
+.ast-WhileStmt { fill: #ec4899; }
+.ast-PrintStmt { fill: var(--accent-cyan); }
+.ast-Block { fill: #6b7280; }
+
+/* ═══ Background Gradient ═══ */
+.bg-grid-pattern {
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(0, 214, 143, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(59, 130, 246, 0.03) 0%, transparent 50%);
+}
+
+/* ═══ Animations ═══ */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+}
